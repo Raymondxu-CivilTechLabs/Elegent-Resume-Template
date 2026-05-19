@@ -1,0 +1,308 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 许雪峰 - 专业学术简历 (结构工程博士)
+% 优化调整版 - 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{resume} % Use the custom resume.cls style
+
+% --- 1. 核心宏包加载 ---
+\usepackage{enumitem} % 用于自定义列表环境（如：itemize、enumerate）
+\usepackage{amssymb} % 数学符号包，提供更多符号选项
+\usepackage{setspace} % 用于调整行距
+\usepackage{graphicx}     % 插入图片所需
+\usepackage{tabularx} % 自动计算宽度的表格  
+\usepackage{multicol}   % 自动计算宽度的表格
+\usepackage{fontawesome5} % 精美的 FontAwesome 图标库
+\usepackage{hyperref}     % 开启超链接功能
+\usepackage{tikz} % 用于给照片加个细边框（可选，更美观）
+\usepackage{titlesec} % 用于自定义章节标题样式
+\usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=0.6in]{geometry} % Document margins
+\usepackage{xeCJK} % Chinese/Japanese/Korean support
+
+%设置颜色
+\usepackage{xcolor} % 用于定义颜色 
+\definecolor{deeppurple}{HTML}{16166B}
+\definecolor{title}{HTML}{1E2952}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=white,      % 表头内的链接设为白色
+    hidelinks            % 正文内的链接隐藏边框
+}
+
+
+%定义表格列
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 定义列表项符号
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% 设置字体
+\usepackage{xeCJK} % 处理中文字体
+\usepackage{fontspec} % 处理西文字体
+\usepackage[most]{tcolorbox} % 用于绘制带背景色块的容器
+
+% ---- 设置英文/数字字体 (西文) ----
+\setmainfont{TIMES.TTF}[
+    Path = fonts/,  % 路径写到文件夹为止，以 / 结尾
+    BoldFont = TIMESBD.TTF,    % 如果没有粗体文件，就写 TIMES.TTF
+    ItalicFont = TIMESI.TTF    % 如果没有斜体文件，就写 TIMES.TTF
+]
+
+% ---- 设置中文字体 ----
+\setCJKmainfont{SIMSUN.TTC}[Path = fonts/, AutoFakeBold = 2.5, AutoFakeItalic = 0.2]
+
+
+% \setCJKmainfont{Noto Serif CJK SC}
+% \setCJKsansfont{Noto Sans CJK SC}
+% \setCJKmonofont{Noto Sans CJK SC}
+
+
+% --- 4. 核心头部函数重写 (全幅背景及表头设计) ---
+\makeatletter
+
+\def\printname{
+  \begingroup
+    \renewcommand{\CJKglue}{} 
+    \noindent
+    % --- 绘制全幅背景色块 ---
+    % yshift 控制色块底部位置，可以根据内容多少微调（目前设为 -5.8cm）
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[title] 
+        (current page.north west) 
+        rectangle 
+        ([yshift=-5cm]current page.north east); 
+    \end{tikzpicture}
+
+    % 将内容向上拉回色块区域
+    \vspace*{-1.5cm}
+
+    % --- 左侧信息容器 ---
+    \begin{minipage}[c]{\dimexpr\linewidth-3.2cm\relax}
+      {\huge\bfseries\color{white} \@name} % 姓名变大变白
+      \vspace{1.0em} \par 
+      
+      {\color{white} % 强制内部文字和图标变白
+      \begin{tabularx}{\linewidth}{@{} L @{}}
+      {\raisebox{-0.1\height}{\small \faPhone}\hspace{2pt} \enspace|\enspace% 
+      \raisebox{-0.1\height}{\small \faWeixin}\ 15556428528 
+      \hspace{1em}} \\ [1.2ex] % 两个字宽的空格
+      % \raisebox{-0.1\height}{\small \faBasketballBall}\ 篮球 \enspace|\enspace%
+      % \raisebox{-0.1\height}{\small \faFutbol}\ 足球} \\ [1.2ex]
+        {\raisebox{-0.1\height}{\small \faEnvelope}\ \href{mailto:Raymond_Xu@my.swjtu.edu.cn}{\color{white} Raymond\_Xu@my.swjtu.edu.cn}} \\ [1.2ex]
+        {\raisebox{-0.1\height}{\small \faGlobe}\ \href{http://raymondxu.top}{\color{white} 个人网站}} \enspace|\enspace%
+        {\raisebox{-0.1\height}{\small \faGithub}\ \href{https://github.com/Raymondxu-CivilTechLabs}{\color{white}GitHub}} \enspace| \enspace%
+        {\raisebox{-0.1\height}{\small \faResearchgate}\ \href{https://www.researchgate.net/profile/Xuefeng-Xu-12}{\color{white}ResearchGate}} \\ [1.2ex]
+        {\raisebox{-0.1\height}{\small \faMapMarker*}\ 四川省成都市二环路北一段111号 (610031)}%
+      \end{tabularx}
+      }
+    \end{minipage}
+    \hfill
+    % --- 右侧照片容器 ---
+    \begin{minipage}[c]{3.0cm}
+      \flushright%
+      \begin{tikzpicture}
+        % 照片增加白色描边 (draw=white, line width=1.5pt)
+        \node[inner sep=0pt, draw=white, line width=1.5pt] at (0,0) {
+          \includegraphics[width=3.0cm, height=4.0cm, keepaspectratio]{profile.png}
+        };
+      \end{tikzpicture}
+    \end{minipage}
+    \par\vspace{1.0em} % 增加与正文的间距，防止重叠
+  \endgroup
+}
+
+% ==========================================
+% 禁用旧地址打印逻辑
+% ==========================================
+\def\printaddress#1{}
+
+% ==========================================
+% 重定义 rSection：深紫色 + 0.4pt横线 + 1.5em缩进；增加左侧色块
+% ==========================================
+\renewenvironment{rSection}[1]{
+  \sectionskip%
+% --- 核心修改：在标题前加入色块 ---
+  % \rule[下沉距离]{宽度}{高度}
+  {\color{deeppurple}\rule[-2pt]{4pt}{1.2em}} \hspace{0.5em} 
+  {\large\bfseries\color{deeppurple}#1} % 标题文字
+  \sectionlineskip%
+  {\color{deeppurple}\hrule height 0.4pt} % 横线
+  \vspace{0.5em}
+  \begin{list}{}{
+    \setlength{\leftmargin}{1.5em} % 保持你要求的 1.5em 缩进
+  }
+  \item[]
+}{
+  \end{list}
+}
+\makeatother
+
+\name{许雪峰 \normalsize (中共党员)}
+% 此时无需再写 \address{} 命令，信息已全部整合在上方 \printname 中
+
+\begin{document}
+%----------------------------------------------------------------------------------------
+%	PROFILE SUMMARY
+%----------------------------------------------------------------------------------------
+% 版本一：专业稳重型（推荐用于高校/研究所）
+% 西南交通大学结构工程专业博士（预计202X年毕业），长期致力于超高性能纤维增强水泥基材料（UHPC）、极端环境混凝土结构耐久性及先进复合材料修复系统的前沿研究。作为骨干成员参与多项国家级科研课题，已在 Construction and Building Materials、Structures 等领域内顶级 SCI 期刊发表高水平论文 8 余篇。具备扎实的理论功底与丰富的实验实操经验，现寻求高校教职或科研院所研究岗位，致力于推动可持续与韧性基础设施材料的工程应用与技术创新。
+
+% 版本二：精炼有力型（适合篇幅紧张的简历）
+% 结构工程专业博士，研究方向涵盖 UHPC 新材料研发、结构加固修复及全寿命周期耐久性分析。目前已以第一作者/通讯作者在 Construction and Building Materials 等国际权威期刊发表学术论文 8 篇，科研成果具较强学术影响力。具备独立开展科研项目及团队协作能力，意向高校讲师/助理教授或研究院研究员岗位，期冀在绿色土木工程材料领域贡献学术价值。
+
+% 版本三：学术背景与工程应用结合型（适合设计院/研究院）
+% 西南交通大学结构工程博士，专注高性能水泥基材料与极端环境结构性能控制。在 SCI 顶级期刊发表成果 8 余篇，掌握多尺度材料表征与数值模拟核心技术。研究课题紧贴重大工程需求（如：基础设施修复、长寿命服役），具备从基础理论到工程应用的转化能力。现寻求科研院所或大型企业研究院教职/研究职位，助力国家韧性基础设施建设。
+
+\begin{rSection}{个人简介}
+\begin{spacing}{1.05}
+西南交通大学结构工程专业博士研究生（预计2026年底毕业）。研究方向涵盖极端环境下高性能材料研发、智能化材料性能及寿命预测研究。目前在国际权威顶级期刊已发表成果10篇，已授权及在申发明专利6项。担任 Constr. Build. Mater.、Structures 等期刊审稿人。掌握多尺度材料测试表征、“数据驱动+物理本构”的数值模拟仿真技术；所参与的研究课题紧贴国家重大工程需求（CZ项目，YX项目等），具备从基础理论到工程应用的转化以及跨学科科研项目组织实施与团队协作能力。现寻求\textbf{科研院所或大型企业研究院研究职位}，期冀能将个人在相关领域的研究积累，转化为保障智能基础设施建设及智能化材料研发的实际贡献。
+\end{spacing}
+\end{rSection}
+\vspace{-2.5em}
+%----------------------------------------------------------------------------------------
+%	EDUCATION & RESEARCH INTERESTS & SKILLS — TWO-COLUMN LAYOUT
+%----------------------------------------------------------------------------------------
+{\parfillskip=0pt \noindent
+\begin{minipage}[t]{0.48\textwidth}
+\emergencystretch=1em
+
+\begin{rSection}{教育经历}
+  \begin{itemize}[leftmargin=0em, labelsep=0.5em,itemsep=0.5em, topsep=0.5em]
+    \item
+    {\bf 米兰理工大学，土木工程学院} \hfill 2025.09--至今
+    \\ 联合培养博士研究生
+    \\ 土木工程学院
+    \item
+    {\bf 西南交通大学，土木工程学院} \hfill 2021.09--至今
+    \\ 博士研究生
+    \\ 结构工程专业
+    \item
+    {\bf 西南交通大学，土木工程学院} \hfill 2018.09--2021.06
+    \\ 工程硕士
+    \\ 建筑与土木工程专业
+    \item
+    {\bf 皖西学院，建筑与土木工程学院} \hfill 2013.09--2017.06
+    \\ 工学学士
+    \\ 土木工程专业
+
+\end{itemize}
+\end{rSection}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedright%
+\begin{rSection}{研究方向}
+   \begin{itemize}[label={$\vcenter{\hbox{\tiny$\blacksquare$}}$},leftmargin=0.5em, rightmargin=0pt, labelsep=0.5em,itemsep=0.3em, topsep=0.5em]
+    \item 高温热水隧道高效堵水注浆材料研发
+    \item 先进纤维水泥基材料+AI材料性能预测研究
+    \item 多场耦合环境工程材料劣化机理及仿真研究
+    \item 多元胶凝材料流变性能及结构建立研究
+    \item 水泥基材料宏观-微观多尺度性能与行为研究
+    
+  \end{itemize}
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{专业技能}
+ \begin{itemize}[label={$\vcenter{\hbox{\tiny$\blacksquare$}}$},leftmargin=0.5em, rightmargin=0pt, labelsep=0.5em,itemsep=0.3em, topsep=0.5em]
+    \item {\bf 编程:} MATLAB, Python, C++
+    \item {\bf 仿真:} Ansys，Abaqus, Simpack, SolidWorks
+    \item {\bf 实验技术:} \parbox[t]{\dimexpr\textwidth-7em\relax}{
+            材料结构性能及耐久性能测试与分析 \\
+            材料微-细观表征技术与分析 \\
+            数值模拟与多物理场耦合分析}
+  \end{itemize}
+\end{rSection}
+\end{minipage}\par} % 【关键修复 3】：必须用 \par 显式结束这段，让 0pt 设置生效
+\vspace{-0.5em}
+%----------------------------------------------------------------------------------------
+%	RESEARCH EXPERIENCE SECTION
+%----------------------------------------------------------------------------------------
+\begin{rSection}{主要科研经历}
+\begin{rSubsection}{国家重点研发计划 (2021YFB2300902--4)，主研}{2021年--2024年}{}{}
+ \item 研发用于高温热水隧道环境的高效堵水注浆材料。
+ \item 研究注浆材料在多场耦合条件下的流变及扩散行为，界面黏结性能以及长期耐久性。
+ \item 长期驻场负责现场应用测试及示范成果展示，为国家重大工程施工提供关键技术支撑。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{国家自然科学基金面上项目 (Grant No. 52278277)，参研}{2022年--2026年}{}{}
+\item 研究寒区隧道渗水环境下喷射混凝土-岩石界面未冻水迁移与冻融损伤机理。
+\item 表征循环冻融与渗流条件下界面粘结性能退化规律。
+\item 提出寒冷环境喷射混凝土性能提升策略。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{国家自然科学基金面上项目 (Grant No. 51678492)，参研}{2016年--2020年}{}{}
+\item 研究高温地热隧道干热环境下喷射混凝土粘结力损伤机理。
+\item 开展温度梯度下粘结强度演化的实验与数值分析。
+\item 制定地热隧道施工喷射混凝土应用指南。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{四川省科技计划项目重点研发项目 (2019YFG0258)，主研}{2019年--2020年}{}{}
+\item 探究多参数影响下的玄武岩纤维与水泥基材料的界面粘结力演化规律。
+\item 开展不同温度环境下复合材料界面纤维增强混凝土（BFRC）力学性能验证研究。
+\item 项目试验全流程设计与实施，产学研结合并完成产品的优化迭代以及工程现场验证。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{四川省科技计划项目 (2018FZ0095)，参研}{2018年--2020年}{}{}
+\item 研发适用于干热环境的温度自适应喷射混凝土配方。
+\item 优化配合比以平衡工作性能、力学性能与耐热性能。
+\item 通过高温地热隧道现场试验验证实际性能。
+\end{rSubsection}
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS SECTION
+%----------------------------------------------------------------------------------------
+\vspace{-1em}
+\begin{rSection}{主要学术成果}
+{\bf 近五年代表性论文（第一/共同第一作者）}
+\begin{enumerate}
+\item \textbf{Xu, X.}, Jiang, Z., Wan, M., Cui, S., Liu, P., \& Zeng, H. (2024). Experimental study on performance of reinforced concrete short columns repaired and strengthened with Basalt fiber ultra-high-performance concrete (BF-UHPC). Structures, 62, 106170.
+\item \textbf{Xu, X.}, Cao, Z., Zhang, S., Ju, J. W. W., Liu, P., \& Wang, X. (2023). Experimental study on the interfacial bond between short-cut basalt fiber bundles and cement matrix. Construction and Building Materials, 400, 132624.
+\item \textbf{Xu, X.}, Xu, L., Zeng, G., \& Wang, X. (2023). Effect of different fiber sizing on basalt fiber-reinforced cement-based materials at low temperature: From macro-mechanical properties to microscopic mechanism. Construction and Building Materials, 392, 131773.
+\item \textbf{Xu, X.}, Chen, Z., Zeng, G., Ouyang, Q., \& Li, G. (2023). Effect of different sizing agent-treated basalt fibers on bending and cracking performance of reinforced BFRC beams. Construction and Building Materials, 365, 130037.
+\item \textbf{Xu, X.}, Yan, X., Chen, Z., Hu, C., \& Liu, Z. (2020). Experimental study on the interfacial bond between short-cut basalt fiber bundles and cement matrix. Construction and Building Materials, 256, 119353.
+\item Liu, P., Li, Z., \textbf{Xu, X.}, \& Ju, J. W. (2020). Shotcrete performance-loss due to seepage and temperature coupling in cold-region tunnels. Construction and Building Materials, 246, 118488.
+\end{enumerate}
+
+{\bf 代表性发明专利}
+\begin{enumerate}
+\item \textbf{许雪峰}，崔圣爱，夏葳，李固华，张书豪，曹卓颖，饶家锐. 耦合环境下隧道堵水注浆材料性能试验装置及方法，2023.09.22，中国，202311237517.8
+\item 崔圣爱，\textbf{许雪峰}，夏葳，李固华，饶家锐，张书豪，曹卓颖. 多场耦合环境堵水注浆材料抗动水分散性试验装置及方法，2023.09.22，中国，202311237514.4
+\item 崔圣爱，\textbf{许雪峰}，符飞，曾浩楠，晏先娇，郭晨，李固华. 一种用于柔性纤维拉拔试验的试样成型装置及成型方法，2020.01.12，中国，202010033291.X
+\item 崔圣爱，刘品，\textbf{许雪峰}，符飞，郭晨，李固华，李福海. 隧道高地温干热环境专用喷射混凝土材料，2020.01.13，中国，202010033964.1
+\end{enumerate}
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	HONORS & AWARDS SECTION
+%----------------------------------------------------------------------------------------
+\vspace{-0.5em}
+\begin{rSection}{主要荣誉与奖励}
+% 开启两栏模式
+\begin{multicols}{2} 
+    % 使用 enumerate 自动处理编号，并设置紧凑间距
+    \begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=2pt, parsep=0pt]
+        \item \small 西南交通大学“优秀博士研究生” 
+        \item \small 中国港湾专项奖学金 
+        \item \small 博士研究生学业特等奖学金 (3次)
+        \item \small 博士研究生扬华新秀奖 
+        \item \small 四川省优秀硕士毕业生 
+        \item \small 西南交通大学“优秀硕士研究生”
+        \item \small 本科/硕士研究生国家奖学金 
+        \item \small 本科/硕士研究生学业特等奖学金 (3次)
+    \end{enumerate}
+\end{multicols}
+\vspace{-1.5em} % 根据底部剩余空间微调
+\end{rSection}
+
+
+\begin{rSection}{个人爱好特长}
+  \begin{enumerate}[label=\arabic*., leftmargin=2em, nosep, itemsep=0pt, parsep=0pt]
+    足球，篮球，羽毛球等体育运动
+  \end{enumerate}
+\vspace{-1.5em} % 根据底部剩余空间微调
+\end{rSection}
+
+\end{document}
