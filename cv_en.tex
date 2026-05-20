@@ -1,0 +1,324 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Open-source English Resume Template
+% Template maintainer: RaymondXu
+% Website: https://raymondxu.top
+% GitHub: https://github.com/Raymondxu-CivilTechLabs
+% Updated: 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{resume} % Use the custom resume.cls style
+
+% --- Core packages ---
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=0.6in]{geometry}
+\usepackage{xeCJK}
+
+% Colors
+\usepackage{xcolor}
+\definecolor{deeppurple}{HTML}{16166B}
+\definecolor{title}{HTML}{1E2952}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=white,
+    hidelinks,
+    pdfauthor={RaymondXu},
+    pdftitle={Open-source English Resume Template},
+    pdfsubject={Open Source Resume Template}
+}
+
+% Table column type
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Bullet style
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% Fonts
+\usepackage{xeCJK}
+\usepackage{fontspec}
+\usepackage[most]{tcolorbox}
+
+\setmainfont{TIMES.TTF}[
+    Path = fonts/,
+    BoldFont = TIMESBD.TTF,
+    ItalicFont = TIMESI.TTF
+]
+
+\setCJKmainfont{SIMSUN.TTC}[Path = fonts/, AutoFakeBold = 2.5, AutoFakeItalic = 0.2]
+
+% --- Header rendering ---
+\makeatletter
+
+\def\printname{
+  \begingroup
+    \renewcommand{\CJKglue}{}
+    \noindent
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[title]
+        (current page.north west)
+        rectangle
+        ([yshift=-5cm]current page.north east);
+    \end{tikzpicture}
+
+    \vspace*{-1.2cm}
+
+    \begin{minipage}[c]{\dimexpr\linewidth-3.2cm\relax}
+      {\huge\bfseries\color{white} \@name}
+      \vspace{1.2em} \par
+
+      {\color{white}
+      \begin{tabularx}{\linewidth}{@{} L @{}}
+      {\raisebox{-0.1\height}{\small \faPhone}\hspace{2pt} \enspace|\enspace%
+      \raisebox{-0.1\height}{\small \faEnvelope}\ +39 000 000 0000
+      \hspace{1em}} \\[1.2ex]
+        {\raisebox{-0.1\height}{\small \faEnvelope}\ \href{mailto:contact@raymondxu.top}{\color{white} contact@raymondxu.top}} \\[1.2ex]
+        {\raisebox{-0.1\height}{\small \faGlobe}\ \href{https://raymondxu.top}{\color{white} Portfolio}} \enspace|\enspace%
+        {\raisebox{-0.1\height}{\small \faGithub}\ \href{https://github.com/Raymondxu-CivilTechLabs}{\color{white}GitHub}} \enspace| \enspace%
+        {\raisebox{-0.1\height}{\small \faResearchgate}\ \href{https://www.researchgate.net/profile/***}{\color{white}ResearchGate}} \\[1.2ex]
+        {\raisebox{-0.1\height}{\small \faMapMarker*}\ Milan, Italy}
+      \end{tabularx}
+      }
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{3.0cm}
+      \flushright%
+      \begin{tikzpicture}
+        \node[inner sep=0pt, draw=white, line width=1.5pt] at (0,0) {
+          \includegraphics[width=3.0cm, height=5.0cm, keepaspectratio]{profile.jpg}
+        };
+      \end{tikzpicture}
+    \end{minipage}
+    \par\vspace{1.0em}
+  \endgroup
+}
+
+\def\printaddress#1{}
+
+\renewenvironment{rSection}[1]{
+  \sectionskip%
+  {\color{deeppurple}\rule[-2pt]{4pt}{1.2em}} \hspace{0.5em}
+  {\large\bfseries\color{deeppurple}#1}
+  \sectionlineskip%
+  {\color{deeppurple}\hrule height 0.4pt}
+  \vspace{0.5em}
+  \begin{list}{}{
+    \setlength{\leftmargin}{1.5em}
+  }
+  \item[]
+}{
+  \end{list}
+}
+\makeatother
+
+\name{Raymond Xu \normalsize (Open-source template)}
+
+\begin{document}
+
+\begin{rSection}{Professional Summary}
+\begin{spacing}{1.05}
+Materials science researcher with doctoral training in cementitious materials, microstructure analysis, and experimental mechanics. Currently pursuing Ph.D. research at Politecnico di Milano and completing a visiting research placement at Ludwig Maximilian University of Munich. Experienced in laboratory test design, materials characterization, data analysis, and turning research findings into publishable outputs. Published six peer-reviewed papers and contributed to three patent filings. Open to research assistant, R\&D, and materials engineering roles.
+\end{spacing}
+\end{rSection}
+\vspace{-2.5em}
+
+{\parfillskip=0pt \noindent
+\begin{minipage}[t]{0.48\textwidth}
+\emergencystretch=1em
+
+\begin{rSection}{Education}
+  \begin{itemize}[leftmargin=0em, labelsep=0.5em,itemsep=0.5em, topsep=0.5em]
+    \item
+    {\bf Politecnico di Milano} \hfill 2021--Present
+    \\ Ph.D. Candidate, Structural and Materials Engineering
+    \\ Milan, Italy
+    \item
+    {\bf University of Munich} \hfill 2024--Present
+    \\ Visiting Researcher, Department of Civil Engineering
+    \\ Munich, Germany
+    \item
+    {\bf University of Bologna} \hfill 2018--2021
+    \\ M.Eng., Materials Engineering
+    \\ Bologna, Italy
+    \item
+    {\bf Technical University of Madrid} \hfill 2014--2018
+    \\ B.Eng., Chemical Engineering
+    \\ Madrid, Spain
+
+\end{itemize}
+\end{rSection}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedright%
+\begin{rSection}{Research Interests}
+   \begin{itemize}[label={$\vcenter{\hbox{\tiny$\blacksquare$}}$},leftmargin=0.5em, rightmargin=0pt, labelsep=0.5em,itemsep=0.3em, topsep=0.5em]
+  \item Cement chemistry, hydration kinetics, and low-carbon binder design
+  \item Interfacial chemistry and fracture behavior of fiber-reinforced composites
+  \item Durability, aging, and transport processes in multiphase materials
+  \end{itemize}
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{Technical Skills}
+ \begin{itemize}[label={$\vcenter{\hbox{\tiny$\blacksquare$}}$},leftmargin=0.5em, rightmargin=0pt, labelsep=0.5em,itemsep=0.3em, topsep=0.5em]
+        \item {\bf Programming:} Python, MATLAB, R
+  \item {\bf Characterization:} XRD, FTIR, SEM, EDS, DSC/TGA, rheometry
+  \item {\bf Materials Testing:} compressive/flexural testing, fracture mechanics, durability and aging studies
+  \end{itemize}
+\end{rSection}
+\end{minipage}\par}
+\vspace{-0.5em}
+
+\begin{rSection}{Research Experience}
+\begin{rSubsection}{Research Assistant, EU Cement Chemistry Project}{2023--2025}{}{}
+ \item Designed and optimized clinker-free and low-carbon binder formulations for sustainable construction materials.
+ \item Investigated hydration kinetics, early-age strength development, and durability under coupled temperature and humidity exposure.
+ \item Coordinated laboratory workflows, curated experimental datasets, and prepared technical reports for project reviews.
+\end{rSubsection}
+
+\begin{rSubsection}{\ldots}{\ldots}{}{}
+\item[] \ldots
+\end{rSubsection}
+\end{rSection}
+\vspace{-1em}
+
+\begin{rSection}{Internship \& Work Experience}
+\noindent\begin{tabularx}{\textwidth}{@{}X>{\centering\arraybackslash}m{2.7cm}@{}}
+\begin{minipage}[c]{\linewidth}
+\raggedright
+{\bf R\&D Intern, Saint-Gobain Research Center}
+\end{minipage}
+&
+\begin{minipage}[c]{\linewidth}
+\centering
+{2022--2023}
+\end{minipage}
+\\[0.45em]
+\begin{minipage}[c]{\linewidth}
+\raggedright
+\begin{list}{$\cdot$}{\leftmargin=0em\itemsep 0.18em \vspace{0.08em} \topsep 0.15em}
+\item Supported formulation development for polymer-modified mortars and repair systems.
+\item Characterized fresh and hardened properties using rheometry, XRD, SEM, and compressive testing.
+\item Assisted with test reports, sample tracking, and lab documentation for internal review.
+\end{list}
+\end{minipage}
+&
+\begin{minipage}[c]{\linewidth}
+\centering
+\vspace*{0.1em}
+\includegraphics[width=2.15cm,keepaspectratio]{image1.png}
+\end{minipage}
+\end{tabularx}
+\vspace{0.75em}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X>{\centering\arraybackslash}m{2.7cm}@{}}
+\begin{minipage}[t]{\linewidth}
+\raggedright
+{\bf Laboratory Intern, Holcim Innovation Hub}
+\end{minipage}
+&
+\begin{minipage}[c]{\linewidth}
+\centering
+{2021--2022}
+\end{minipage}
+\\[0.45em]
+\begin{minipage}[c]{\linewidth}
+\raggedright
+\begin{list}{$\cdot$}{\leftmargin=0em\itemsep 0.18em \vspace{0.08em} \topsep 0.15em}
+\item Prepared cementitious specimens and carried out hydration, setting, and durability tests.
+\item Analyzed thermal behavior and phase evolution using DSC/TGA and XRD-based methods.
+\item Contributed to data analysis, record keeping, and technical summaries for project meetings.
+\end{list}
+\end{minipage}
+&
+\begin{minipage}[c]{\linewidth}
+\centering
+\vspace*{0.1em}
+\includegraphics[width=2.15cm,keepaspectratio]{image2.png}
+\end{minipage}
+\end{tabularx}
+\vspace{0.75em}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X>{\centering\arraybackslash}m{2.7cm}@{}}
+\begin{minipage}[c]{\linewidth}
+\raggedright
+{\bf Technical Assistant, BASF Construction Materials Lab}
+\end{minipage}
+&
+\begin{minipage}[c]{\linewidth}
+\centering
+{2020--2021}
+\end{minipage}
+\\[0.45em]
+\begin{minipage}[c]{\linewidth}
+\raggedright
+\begin{list}{$\cdot$}{\leftmargin=0em\itemsep 0.18em \vspace{0.08em} \topsep 0.15em}
+\item Assisted in polymer-additive screening for high-performance binder systems.
+\item Monitored viscosity, workability, and microstructure changes during formulation trials.
+\item Supported specimen preparation, instrument calibration, and results archiving.
+\end{list}
+\end{minipage}
+&
+\begin{minipage}[c]{\linewidth}
+\centering
+\vspace*{0.1em}
+\mbox{}
+\end{minipage}
+\end{tabularx}
+\vspace{0.75em}
+
+\begin{rSubsection}{\ldots}{\ldots}{}{}
+\item[] \ldots
+\end{rSubsection}
+\end{rSection}
+\vspace{-1em}
+
+\begin{rSection}{Selected Publications}
+{\bf Selected journal articles}
+\begin{enumerate}
+\item \textbf{Xu, R.}, Müller, T., Romano, S., \& Keller, D. (2025). Hierarchical design of silica-modified alkali-activated binders for mechanically robust and low-carbon construction materials. \emph{Advanced Functional Materials}, 35, 2409123.
+\item \textbf{Xu, R.}, Weber, J., Santoro, F., \& Bianchi, L. (2024). Interfacial chemistry and fracture resistance of fiber-reinforced geopolymer composites under cyclic loading. \emph{Journal of Materials Chemistry A}, 12, 18422--18434.
+\item \textbf{Xu, R.}, Fischer, M., \& Rossi, P. (2024). Tailoring rheology and early hydration kinetics of eco-friendly cementitious suspensions using mineral activators. \emph{ACS Applied Materials \& Interfaces}, 16, 31741--31753.
+\item \ldots
+\end{enumerate}
+
+{\bf Selected patents}
+\begin{enumerate}
+\item \textbf{Raymond Xu}, T. Müller, S. Romano, D. Keller. European patent application EP 25 148 732.1 A1, filed 2025-03-18. Method and device for high-throughput evaluation of low-carbon binder rheology.
+\item J. Weber, \textbf{Raymond Xu}, F. Santoro, L. Bianchi. European patent application EP 24 137 905.6 A1, filed 2024-11-06. Interface bond testing apparatus for fiber-reinforced geopolymer composites.
+\item \ldots
+\end{enumerate}
+\end{rSection}
+
+\vspace{-0.5em}
+\begin{rSection}{Awards \& Honors}
+\begin{multicols}{2}
+    \begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=2pt, parsep=0pt]
+        \item Politecnico di Milano Doctoral Excellence Award
+        \item Erasmus+ Mobility Grant
+        \item Graduate Research Innovation Award
+        \item Departmental Outstanding Researcher Nominee
+        \item Best Master's Thesis Award
+        \item Graduate Community Engagement Award
+        \item University Merit Scholarship
+        \item Dean's List Recognition (2x)
+    \end{enumerate}
+\end{multicols}
+\vspace{-1.5em}
+\end{rSection}
+
+\begin{rSection}{Interests}
+Travel photography, road cycling, hiking, and architecture are the interests that keep me curious outside the lab. I especially enjoy exploring cities on foot, documenting details through photography, and using travel as a way to observe design, materials, and culture from a broader perspective.
+\vspace{-1.5em}
+\end{rSection}
+
+\end{document}

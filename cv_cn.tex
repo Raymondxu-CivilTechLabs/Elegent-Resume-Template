@@ -1,0 +1,308 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 开源中文简历模板示例
+% Template maintainer: RaymondXu
+% Website: https://raymondxu.top
+% GitHub: https://github.com/Raymondxu-CivilTechLabs
+% Updated: 2026
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{resume} % Use the custom resume.cls style
+
+% --- 1. 核心宏包加载 ---
+\usepackage{enumitem} % 用于自定义列表环境（如：itemize、enumerate）
+\usepackage{amssymb} % 数学符号包，提供更多符号选项
+\usepackage{setspace} % 用于调整行距
+\usepackage{graphicx}     % 插入图片所需
+\usepackage{tabularx} % 自动计算宽度的表格  
+\usepackage{multicol}   % 自动计算宽度的表格
+\usepackage{fontawesome5} % 精美的 FontAwesome 图标库
+\usepackage{hyperref}     % 开启超链接功能
+\usepackage{tikz} % 用于给照片加个细边框（可选，更美观）
+\usepackage{titlesec} % 用于自定义章节标题样式
+\usepackage[left=0.5in,top=0.6in,right=0.5in,bottom=0.6in]{geometry} % Document margins
+\usepackage{xeCJK} % Chinese/Japanese/Korean support
+
+%设置颜色
+\usepackage{xcolor} % 用于定义颜色 
+\definecolor{deeppurple}{HTML}{16166B}
+\definecolor{title}{HTML}{1E2952}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=white,      % 表头内的链接设为白色
+  hidelinks,           % 正文内的链接隐藏边框
+  pdfauthor={林远航},
+  pdftitle={计算机科学中文简历},
+  pdfsubject={Open Source Resume Template}
+}
+
+
+%定义表格列
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% 定义列表项符号
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% 设置字体
+\usepackage{xeCJK} % 处理中文字体
+\usepackage{fontspec} % 处理西文字体
+\usepackage[most]{tcolorbox} % 用于绘制带背景色块的容器
+
+% ---- 设置英文/数字字体 (西文) ----
+\setmainfont{TIMES.TTF}[
+    Path = fonts/,  % 路径写到文件夹为止，以 / 结尾
+    BoldFont = TIMESBD.TTF,    % 如果没有粗体文件，就写 TIMES.TTF
+    ItalicFont = TIMESI.TTF    % 如果没有斜体文件，就写 TIMES.TTF
+]
+
+% ---- 设置中文字体 ----
+\setCJKmainfont{SIMSUN.TTC}[Path = fonts/, AutoFakeBold = 2.5, AutoFakeItalic = 0.2]
+
+
+% \setCJKmainfont{Noto Serif CJK SC}
+% \setCJKsansfont{Noto Sans CJK SC}
+% \setCJKmonofont{Noto Sans CJK SC}
+
+
+% --- 4. 核心头部函数重写 (全幅背景及表头设计) ---
+\makeatletter
+
+\def\printname{
+  \begingroup
+    \renewcommand{\CJKglue}{} 
+    \noindent
+    % --- 绘制全幅背景色块 ---
+    % yshift 控制色块底部位置，可以根据内容多少微调（目前设为 -5.8cm）
+    \begin{tikzpicture}[remember picture, overlay]
+      \fill[title] 
+        (current page.north west) 
+        rectangle 
+        ([yshift=-5cm]current page.north east); 
+    \end{tikzpicture}
+
+    % 将内容向上拉回色块区域
+    \vspace*{-1.5cm}
+
+    % --- 左侧信息容器 ---
+    \begin{minipage}[c]{\dimexpr\linewidth-3.2cm\relax}
+      {\huge\bfseries\color{white} \@name} % 姓名变大变白
+      \vspace{1.0em} \par 
+      
+      {\color{white} % 强制内部文字和图标变白
+      \begin{tabularx}{\linewidth}{@{} L @{}}
+      {\raisebox{-0.1\height}{\small \faPhone}\hspace{2pt} \enspace|\enspace% 
+      \raisebox{-0.1\height}{\small \faWeixin}\ 13800000000 
+      \hspace{1em}} \\ [1.2ex] % 两个字宽的空格
+      % \raisebox{-0.1\height}{\small \faBasketballBall}\ 篮球 \enspace|\enspace%
+      % \raisebox{-0.1\height}{\small \faFutbol}\ 足球} \\ [1.2ex]
+        {\raisebox{-0.1\height}{\small \faEnvelope}\ \href{mailto:contact@raymondxu.top}{\color{white} contact@raymondxu.top}} \\[1.2ex]
+        {\raisebox{-0.1\height}{\small \faGlobe}\ \href{https://raymondxu.top}{\color{white} 个人网站}} \enspace|\enspace%
+        {\raisebox{-0.1\height}{\small \faGithub}\ \href{https://github.com/Raymondxu-CivilTechLabs}{\color{white}GitHub}} \enspace| \enspace%
+        {\raisebox{-0.1\height}{\small \faResearchgate}\ \href{https://www.researchgate.net/profile/***}{\color{white}ResearchGate}} \\[1.2ex]
+        {\raisebox{-0.1\height}{\small \faMapMarker*}\ 上海市徐汇区漕溪北路100号 (200030)}%
+      \end{tabularx}
+      }
+    \end{minipage}
+    \hfill
+    % --- 右侧照片容器 ---
+    \begin{minipage}[c]{3.0cm}
+      \flushright%
+      \begin{tikzpicture}
+        % 照片增加白色描边 (draw=white, line width=1.5pt)
+        \node[inner sep=0pt, draw=white, line width=1.5pt] at (0,0) {
+          \includegraphics[width=3.0cm, height=4.0cm, keepaspectratio]{profile.jpg}
+        };
+      \end{tikzpicture}
+    \end{minipage}
+    \par\vspace{1.0em} % 增加与正文的间距，防止重叠
+  \endgroup
+}
+
+% ==========================================
+% 禁用旧地址打印逻辑
+% ==========================================
+\def\printaddress#1{}
+
+% ==========================================
+% 重定义 rSection：深紫色 + 0.4pt横线 + 1.5em缩进；增加左侧色块
+% ==========================================
+\renewenvironment{rSection}[1]{
+  \sectionskip%
+% --- 核心修改：在标题前加入色块 ---
+  % \rule[下沉距离]{宽度}{高度}
+  {\color{deeppurple}\rule[-2pt]{4pt}{1.2em}} \hspace{0.5em} 
+  {\large\bfseries\color{deeppurple}#1} % 标题文字
+  \sectionlineskip%
+  {\color{deeppurple}\hrule height 0.4pt} % 横线
+  \vspace{0.5em}
+  \begin{list}{}{
+    \setlength{\leftmargin}{1.5em} % 保持你要求的 1.5em 缩进
+  }
+  \item[]
+}{
+  \end{list}
+}
+\makeatother
+
+\name{林远航 \normalsize (计算机科学方向)}
+% 此时无需再写 \address{} 命令，信息已全部整合在上方 \printname 中
+
+\begin{document}
+%----------------------------------------------------------------------------------------
+%	PROFILE SUMMARY
+%----------------------------------------------------------------------------------------
+% 版本一：专业稳重型（推荐用于高校/研究所）
+% 上海交通大学计算机科学与技术博士研究生（预计2027年毕业），长期聚焦大模型系统优化、分布式训练、智能推荐与高性能数据处理方向研究。作为核心成员参与多项省部级与企业合作项目，已在 IEEE Transactions on Knowledge and Data Engineering、Information Sciences 等期刊和会议发表论文 6 余篇。具备扎实的算法基础、系统实现能力与工程落地经验，现寻求高校科研助理、算法工程师或研究院技术岗位。
+
+% 版本二：精炼有力型（适合篇幅紧张的简历）
+% 计算机科学方向博士，研究方向涵盖大模型推理加速、推荐系统、图学习与软件性能优化。目前已发表学术论文 6 篇，并申请软件著作权 3 项。熟悉从需求分析、算法设计到工程部署的完整研发流程，能够独立推进实验、开发与结果复现，意向高校科研助理、算法研发或研究院工程岗位。
+
+% 版本三：学术背景与工程应用结合型（适合企业/研究院）
+% 计算机科学与技术博士研究生，专注人工智能系统、分布式计算与数据驱动决策。掌握深度学习框架、云原生部署与服务端开发技术，具备将算法模型转化为可用产品能力。现寻求科研院所或大型科技企业研究岗位，助力智能化系统与行业应用落地。
+
+\begin{rSection}{个人简介}
+\begin{spacing}{1.05}
+电子科技大学计算机科学与技术专业博士研究生（预计2027年毕业）。研究方向涵盖大模型推理优化、推荐系统、图神经网络与分布式训练调度。目前已在国际会议与期刊发表论文6篇，并围绕智能检索与模型加速申请软件著作权3项。熟悉 Python、C++、Linux 与云原生开发流程，能够独立完成算法设计、系统实现和跨团队协作。现寻求\textbf{高校科研助理、算法工程师或研究院研发岗位}，希望将研究成果转化为可落地的产品能力。
+\end{spacing}
+\end{rSection}
+\vspace{-2.5em}
+%----------------------------------------------------------------------------------------
+%	EDUCATION & RESEARCH INTERESTS & SKILLS — TWO-COLUMN LAYOUT
+%----------------------------------------------------------------------------------------
+{\parfillskip=0pt \noindent
+\begin{minipage}[t]{0.48\textwidth}
+\emergencystretch=1em
+
+\begin{rSection}{教育经历}
+  \begin{itemize}[leftmargin=0em, labelsep=0.5em,itemsep=0.5em, topsep=0.5em]
+    \item
+    {\bf 上海交通大学，计算机科学与工程系} \hfill 2024.09--至今
+    \\ 联合培养博士研究生
+    \\ 大模型系统与智能推荐方向
+    \item
+    {\bf 电子科技大学，计算机科学与工程学院} \hfill 2021.09--至今
+    \\ 博士研究生
+    \\ 计算机科学与技术专业
+    \item
+    {\bf 复旦大学，软件学院} \hfill 2018.09--2021.06
+    \\ 工程硕士
+    \\ 软件工程专业
+    \item
+    {\bf 南京邮电大学，计算机学院} \hfill 2014.09--2018.06
+    \\ 工学学士
+    \\ 计算机科学与技术专业
+
+\end{itemize}
+\end{rSection}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedright%
+\begin{rSection}{研究方向}
+   \begin{itemize}[label={$\vcenter{\hbox{\tiny$\blacksquare$}}$},leftmargin=0.5em, rightmargin=0pt, labelsep=0.5em,itemsep=0.3em, topsep=0.5em]
+  \item 大模型推理加速与服务部署优化
+  \item 推荐系统与用户行为建模
+  \item 图神经网络与复杂关系挖掘
+  \item 分布式训练、缓存与并行计算
+  \item 数据驱动的软件性能分析与智能决策
+    
+  \end{itemize}
+\end{rSection}
+
+\medskip
+
+\begin{rSection}{专业技能}
+ \begin{itemize}[label={$\vcenter{\hbox{\tiny$\blacksquare$}}$},leftmargin=0.5em, rightmargin=0pt, labelsep=0.5em,itemsep=0.3em, topsep=0.5em]
+        \item {\bf 编程:} Python, C++, Java, Go, Bash
+        \item {\bf 框架与平台:} PyTorch, TensorFlow, Docker, Kubernetes, Linux
+        \item {\bf 工程能力:} \parbox[t]{\dimexpr\textwidth-7em\relax}{
+          算法设计与实现 \\
+          模型训练、调优与部署 \\
+          服务端开发与性能分析}
+  \end{itemize}
+\end{rSection}
+\end{minipage}\par} % 【关键修复 3】：必须用 \par 显式结束这段，让 0pt 设置生效
+\vspace{-0.5em}
+%----------------------------------------------------------------------------------------
+%	RESEARCH EXPERIENCE SECTION
+%----------------------------------------------------------------------------------------
+\begin{rSection}{主要科研经历}
+\begin{rSubsection}{国家自然科学基金青年项目，主研}{2023年--2025年}{}{}
+ \item 负责大模型推理加速模块设计与实验验证。
+ \item 研究混合精度、量化与 KV Cache 优化策略。
+ \item 协调实验计划、日志分析与阶段性成果汇报。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{省部级人工智能专项，参研}{2022年--2024年}{}{}
+\item 参与推荐系统召回与排序模块设计。
+\item 建立离线评测与线上 A/B 测试的实验流程。
+\item 协助完成项目申报、论文整理与中期验收材料撰写。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{校企合作智能平台项目，参研}{2020年--2022年}{}{}
+\item 开展知识检索、问答系统与向量召回模块开发。
+\item 对比不同模型结构对延迟、吞吐与准确率的影响。
+\item 支持接口联调、灰度发布及成果转化文档整理。
+\end{rSubsection}
+%------------------------------------------------
+\begin{rSubsection}{校级开放课题，主研}{2019年--2020年}{}{}
+\item 搭建代码评测平台并完善实验记录体系。
+\item 完成多组模型对比实验与统计分析。
+\item 输出阶段报告并形成可复用的实验模板。
+\end{rSubsection}
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS SECTION
+%----------------------------------------------------------------------------------------
+\vspace{-1em}
+\begin{rSection}{主要学术成果}
+{\bf 近五年代表性论文（第一/共同第一作者）}
+\begin{enumerate}
+\item \textbf{Lin, Y.}, Wang, H., Chen, Y., \& Zhao, M. (2025). Efficient inference scheduling for large language model serving under dynamic workload. IEEE Transactions on Parallel and Distributed Systems, 36(4), 1--14.
+\item \textbf{Lin, Y.}, Liu, Q., Sun, Y., \& Zhang, X. (2024). Personalized recommendation with graph-based user representation learning. Information Sciences, 673, 120834.
+\item \textbf{Lin, Y.}, Gao, J., \& Zhou, R. (2024). Training acceleration for transformer models with mixed precision and cache optimization. Expert Systems with Applications, 254, 124349.
+\item \textbf{Lin, Y.}, He, L., Wang, J., \& Qian, P. (2023). Data-driven performance prediction of microservice systems in cloud environments. Future Generation Computer Systems, 149, 245--258.
+\item \textbf{Lin, Y.}, Yu, N., \& Li, S. (2022). Graph neural network methods for knowledge-aware retrieval and ranking. Neurocomputing, 495, 213--226.
+\item Chen, Y., Zhao, M., \textbf{Lin, Y.}, \& Wang, H. (2021). End-to-end evaluation of semantic search systems under large-scale traffic. ACM Transactions on Information Systems, 39(3), 1--26.
+\end{enumerate}
+
+{\bf 代表性发明专利}
+\begin{enumerate}
+\item \textbf{林远航}，王浩，陈雨，赵铭. 一种面向大模型推理加速的任务调度方法及系统，2025.03.18，中国，202510334811.2
+\item 王浩，\textbf{林远航}，刘琪，孙洋，张鑫. 一种推荐系统的实时召回与排序优化方法，2024.11.06，中国，202411228904.7
+\item 陈雨，\textbf{林远航}，何磊，钱鹏. 一种基于向量检索的智能问答系统及方法，2023.08.21，中国，202310981245.5
+\item 赵铭，王浩，\textbf{林远航}，刘琪. 一种面向云原生服务的性能预测方法及装置，2022.12.09，中国，202211367420.9
+\end{enumerate}
+\end{rSection}
+
+%----------------------------------------------------------------------------------------
+%	HONORS & AWARDS SECTION
+%----------------------------------------------------------------------------------------
+\vspace{-0.5em}
+\begin{rSection}{主要荣誉与奖励}
+% 开启两栏模式
+\begin{multicols}{2} 
+    % 使用 enumerate 自动处理编号，并设置紧凑间距
+    \begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=2pt, parsep=0pt]
+        \item \small 国家奖学金
+        \item \small 华为优秀开发者奖
+        \item \small 校级学术一等奖学金
+        \item \small 省级优秀毕业生提名
+        \item \small 研究生创新创业奖
+        \item \small ACM 校赛一等奖
+        \item \small 本科生国家励志奖学金
+        \item \small 校级三好学生（2次）
+    \end{enumerate}
+\end{multicols}
+\vspace{-1.5em} % 根据底部剩余空间微调
+\end{rSection}
+
+
+\begin{rSection}{个人爱好特长}
+  \begin{enumerate}[label=\arabic*., leftmargin=2em, nosep, itemsep=0pt, parsep=0pt]
+    开源项目、算法竞赛、阅读、跑步与羽毛球
+  \end{enumerate}
+\vspace{-1.5em} % 根据底部剩余空间微调
+\end{rSection}
+
+\end{document}
